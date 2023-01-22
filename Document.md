@@ -1,5 +1,6 @@
 * [Features](#features)
 * [Getting Started](#getting-started)
+* [vue 2](#vue2)
 * API
    * [properties](#vue-tree-properties)
    * [events](#vue-tree-events)
@@ -112,6 +113,10 @@ export default {
 </style>
 ```
 
+# vue2
+
+[click here](https://github.com/TinyWisp/twtree) for vue2 support
+
 # vue-tree properties
 
 Property | Type | Default | Description
@@ -124,6 +129,7 @@ dragImageOffsetX | String | 20px | the image's horizontal position relative to t
 dragImageOffsetY | String | 10px | the image's vertical position relative to the mouse pointer while the user is dragging a node
 enableDragNodeOut | Boolean | false | whether it is able to drag a node out of the tree
 enableDropExternalElement | Boolean | false | whether it is able to drop an outside element on the tree
+enableTouchSupport | Boolean | false | weather it is able to do drag and drop on touch devices
 dropToMove | Boolean | true | whether it is a move operation when a node is being dragged over the tree
 treeId | String |  | when there are drag and drop operations between multiple trees, this property can be used to identify the dragged node. [detail](#treeId)
 animationDuration | String | 0.5s | how long the animation should take. when set to 0, the animations will be disabled
@@ -167,9 +173,11 @@ check (node) | emitted when the user check a node's checkbox
 uncheck (node) | emitted when the user uncheck a node's checkbox
 dragstart (dragAndDrop) | emitted when the user starts dragging a node
 dragover (dragAndDrop) | emmited when a node is being dragged over a node
-dragenter (dragAndDrop) | emmited when a dragged node enters a node
-dragleave (dragAndDrop) | emmited when a dragged node leaves a node
+dragenter (dragAndDrop, node) | emmited when a dragged node enters a node
+dragleave (dragAndDrop, node) | emmited when a dragged node leaves a node
 dragend (dragAndDrop) | emmited when a drag operation ends
+dragentertree (dragAndDrop) | emmited when a dragged element enters the tree
+dragleavetree (dragAndDrop) | emmited when a dragged element leaves the tree
 
 # vue-tree methods
 
@@ -213,6 +221,8 @@ toggleCheckbox(node) | check or uncheck a node's checkbox according its state
 getChecked() | get the checked nodes
 getUndetermined() | get the undetermined nodes
 getUnchecked() | get the unchecked nodes
+isTheTouchOperationFromTheTree(event) | check if a touch operation started in the tree
+getDragFrom() | get where the ongoing drag operation started, <br> and return an object likes {treeId: 'leftTree', nodeId: 3} if it did start in a tree
 
 # vue-tree node properties
 
@@ -259,6 +269,7 @@ __.mousex | String  | 0 | mouse's left position relative to the node element's p
 __.mousey | String  | 0 | mouse's top position relative to the node element's position
 __.titleTip | String |  | the tooltip that will be shown if the mouse is over the title. <br> it is empty usually， except when the title's width exceeds node.style.titleMaxWidth
 __.titleMaxWidth | String | | the title's max width, that is calculated based on node.style.titleMaxWidth
+__.customClasses | Array | [] | custom classes added to the node
 
 ![some important attributes of __](https://tinywisp.github.io/vue-tree/node-internal-attributes.png)
 
@@ -271,6 +282,8 @@ dragNode | Object | the dragged node
 overNode | Object | the node that mouse is over
 overArea | String | which area the mouse is over on the node. alternative values： prev, self, next, null
 isDroppable | Boolean | wether it is droppable
+isTouch | Boolean | wether it is a touch operation
+from | Object | supposing that there are two trees in the page: tree A and tree B, <br> the user drags a node from tree A into tree B, <br>and then the dragAndDrop.from of tree B is an object likes {treeId: 'A', nodeId: 6}, <br> which indicates the source of the node being dragged.
 
 # vue-tree slots
 
