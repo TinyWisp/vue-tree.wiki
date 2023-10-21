@@ -185,7 +185,7 @@ Method | Description
 ---|---
 reload() | reload the component's tree property. <br>if the tree property is mutated, you can use this method to update the component. <br> however, instead of mutating the tree property, methods such as create, remove, move and setTitle are recommended.
 traverse(fnDoSomething) | traverse all nodes. fnDoSomething(node)
-getNode(id) | get a node by its id
+getById(id) | get a node by its id
 getNestedTree | return a nested tree
 getFlatTree | return a flat tree, which is an array that inclues all the nodes
 getSelected() | return an array of nodes that are selected
