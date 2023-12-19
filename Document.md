@@ -212,7 +212,7 @@ expand(node) | expand a node
 expandAncestors(node) | expand a node's ancestors
 collapse(node) | collapse a node
 toggleDirectoryState(node) | expand or collapse a directory node according its state
-getNodeElement() | get the element of a node
+getElement() | get the element of a node
 getOffset(node) | get the node's offset position
 setCheckboxState(node, state) | set the state of a checkbox
 check(node) | check a node's checkbox
